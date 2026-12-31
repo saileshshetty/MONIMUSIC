@@ -1,0 +1,6 @@
+{
+  "name": "Moni Music",
+  "description": "Free lossless music streaming app with strict language-personalized discovery, synced lyrics, 5-band equalizer, offline downloads, local file playback, and live listening sessions.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

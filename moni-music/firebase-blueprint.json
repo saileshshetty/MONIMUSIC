@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, language preferences, liked songs, and cloud library settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified account email (PII - owner read only)."
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Two-letter avatar initials."
+        },
+        "selectedLanguages": {
+          "type": "array",
+          "description": "Selected music industry language IDs (max 8)."
+        },
+        "selectedArtistIds": {
+          "type": "array",
+          "description": "Followed artist IDs (max 150)."
+        },
+        "likedTrackIds": {
+          "type": "array",
+          "description": "Liked track IDs (max 400)."
+        },
+        "downloadedTrackIds": {
+          "type": "array",
+          "description": "Offline-saved track IDs (max 400)."
+        },
+        "cloudSyncEnabled": {
+          "type": "boolean",
+          "description": "Whether Firestore cloud sync is active."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Preferred UI color theme."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "email",
+        "initials",
+        "selectedLanguages",
+        "selectedArtistIds",
+        "likedTrackIds",
+        "downloadedTrackIds",
+        "cloudSyncEnabled",
+        "theme",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "A personal or collaborative playlist belonging to a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Ordered track IDs (max 500)."
+        },
+        "isCollaborative": {
+          "type": "boolean"
+        },
+        "folderId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "trackIds",
+        "isCollaborative",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserFolder": {
+      "title": "UserFolder",
+      "description": "A playlist organization folder belonging to a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and library sync state containing PII (email); strictly owner read/write only."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "User-created playlists stored as a subcollection for scalable cloud sync."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/UserFolder" },
+      "description": "User-created playlist folders."
+    }
+  }
+}
